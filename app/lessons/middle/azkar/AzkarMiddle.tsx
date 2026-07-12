@@ -1,0 +1,110 @@
+"use client";
+
+import { useRouter, useSearchParams } from "next/navigation";
+
+export default function AzkarPage() {
+  const router = useRouter();
+  const searchParams = useSearchParams();
+
+  const id = searchParams.get("id");
+
+  const azkar = [
+    {
+      id: 1,
+      title: "دعاء الكرب",
+      text: "لا إله إلا الله العظيم الحليم، لا إله إلا الله رب العرش العظيم، لا إله إلا الله رب السماوات ورب الأرض ورب العرش الكريم.",
+    },
+    {
+      id: 2,
+      title: "سيد الاستغفار",
+      text: "اللهم أنت ربي لا إله إلا أنت، خلقتني وأنا عبدك، وأنا على عهدك ووعدك ما استطعت، أعوذ بك من شر ما صنعت، أبوء لك بنعمتك علي، وأبوء بذنبي، فاغفر لي فإنه لا يغفر الذنوب إلا أنت.",
+    },
+    {
+      id: 3,
+      title: "دعاء طلب العلم",
+      text: "الهم انفعني  و علمني ما ينفعني و زدني علما و ارزقني الاخلاص في القول و العمل ز",
+    },
+    {
+      id: 4,
+      title: "دعاء الخروج من المنزل",
+      text: "بسم الله، توكلت على الله، ولا حول ولا قوة إلا بالله.",
+    },
+  ];
+
+  const selectedZekr = azkar.find((zekr) => zekr.id === Number(id));
+
+  // ================= LIST MODE =================
+
+  if (!id) {
+    return (
+      <div className="p-6 max-w-7xl mx-auto">
+        <div className="flex justify-between items-center mb-8">
+          <button
+            onClick={() => router.push("/stage/middle")}
+            className="bg-green-600 text-white px-4 py-2 rounded-lg hover:bg-green-700 transition"
+          >
+            ← الرجوع للدروس
+          </button>
+
+          <h1 className="text-3xl font-bold">الأذكار - مرحلة المتوسط</h1>
+        </div>
+
+        <div className="bg-green-50 border border-green-200 rounded-2xl p-6 mb-10 text-center">
+          <p className="text-lg leading-8">
+            الأذكار من أفضل العبادات التي تقرب المسلم إلى الله، وتحفظه في يومه
+            وتزيده إيمانًا وطمأنينة.
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          {azkar.map((zekr) => (
+            <div
+              key={zekr.id}
+              className="bg-white rounded-2xl shadow-md p-6 hover:shadow-xl transition"
+            >
+              <h2 className="text-2xl font-bold text-center mb-6">
+                {zekr.title}
+              </h2>
+
+              <div className="flex justify-center">
+                <button
+                  onClick={() =>
+                    router.push(`/lessons/middle/azkar?id=${zekr.id}`)
+                  }
+                  className="bg-green-600 text-white px-5 py-2 rounded-lg hover:bg-green-700 transition"
+                >
+                  📖 قراءة
+                </button>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    );
+  }
+
+  // ================= READ MODE =================
+
+  return (
+    <div className="p-6 max-w-5xl mx-auto">
+      <button
+        onClick={() => router.push("/lessons/middle/azkar")}
+        className="mb-6 bg-green-600 text-white px-4 py-2 rounded-lg hover:bg-green-700 transition"
+      >
+        ← الرجوع للأذكار
+      </button>
+
+      <div className="bg-white rounded-2xl shadow-lg p-8">
+        <h1 className="text-4xl font-bold text-center mb-10">
+          {selectedZekr?.title}
+        </h1>
+
+        <div className="bg-green-50 border border-green-200 rounded-2xl p-8">
+          <p className="text-3xl leading-loose text-center font-medium">
+            {selectedZekr?.text}
+          </p>
+        </div>
+      </div>
+    </div>
+  );
+}
